@@ -1,10 +1,24 @@
+using System.Drawing;
+using UnityEditor.ShaderGraph.Serialization;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // === スロット管理クラス === //
 public class SlotManager : MonoBehaviour
 {
+    // === スロット管理クラス === //
+
+    public class SlotManager : MonoBehaviour
+    {
+        // === Inspecyor Parameter
+        [Header("* * * Reel Object,")]
+        [SerializeField] private Transform[] _reels;
+    }
+
     // === Private Value === //
-    private int[,] _slot;　　　　// スロットの行列　(二次元配列)
+    private int[,] _slot;　　　　  // スロットの行列　(二次元配列)
+    private int _reelStoped;       //停止リール番号 
+    private float[] ,,,reelAngles; //リールの角度
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -12,31 +26,35 @@ public class SlotManager : MonoBehaviour
         // 一元配列では1行のみのデータだが
         // 　　=>　int[] array = int[] (0, 1, 2, 3, 4, );     
         // 二次元配列では行列のデータを持つことができる。
-        _slot = new int[,] //　スロットの初期化
-        {
-            {0, 0, 0, },
-            {1, 1 ,1  },
-            {2, 2, 2, },
-            {3, 3, 3, },
-            {4, 4, 4, },
-        };
+        //　スロットの初期化
+        _slot = new int[,] {{0, 0, 0, },   {1, 1 ,1  },{2, 2, 2, },{3, 3, 3, },{4, 4, 4, },
+
+        _reelAngles = new float[ _slot.GetLength(1) ];
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        PlayingSlot();
+
+        if(Keyboard.current.spaceKey.wasPressedThisFrame
+           ll Mouse.current.leftButton.wasPressedThisFrame)
+        { // UnityEngine.InputSyatem インターフェイスのボタン押下処理
+          // ↓リールのストップ番号を加算
+            _reelStoped++;
+        }
     }
 
     // === スロットのメインメソット
-    // 
+    //  2026-07-06 内容にコメントをつけて提出すること
     public void PlayingSlot()
     {
         int reelLength = _slot.GetLength(1);
 
-        for(int x = 0; x < reelLength; x++)
+        for(int x = _reelStoped; x < reelLength; x++)
         {
             ReelLoop(x);
+            _reelAngles[x] +=360 / _skot.
         }
     }
     
@@ -59,4 +77,13 @@ public class SlotManager : MonoBehaviour
 
         _slot[0, reelIndex] = temp;
     }
+}
+
+
+//
+//
+
+private bool GetHitReel(int[.]slot.int row)
+{
+    bool hit = FakeJsonObject\
 }
